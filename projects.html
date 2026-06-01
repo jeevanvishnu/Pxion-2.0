@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Pixon Technologies | 2000+ LED Installations Worldwide</title>
+  <meta name="description" content="Explore Pixon Technologies' portfolio of 2000+ LED display installations across retail, corporate, sports, events, and DOOH across the UAE and GCC.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    /* PROJECTS PAGE */
+    .proj-hero {
+      height: 38vh;
+      min-height: 340px;
+      padding-top: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--primary);
+    }
+    /* Blurred thumbnail grid background */
+    .proj-hero-grid {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      filter: blur(4px) brightness(0.25);
+    }
+    .proj-hero-grid div {
+      background-size: cover;
+      background-position: center;
+    }
+    .proj-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(10,22,40,0.3) 0%, rgba(10,22,40,0.95) 80%);
+    }
+    .proj-hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 24px;
+    }
+    .proj-counter {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-top: 12px;
+    }
+    .proj-filter {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    /* MASONRY GRID */
+    .masonry-section { background: var(--primary); padding: 80px 60px; }
+    .masonry-grid {
+      max-width: 1400px;
+      margin: 0 auto 60px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 260px;
+      gap: 20px;
+    }
+    .masonry-card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .masonry-card.span2 { grid-column: span 2; }
+    .masonry-card.tall   { grid-row: span 2; }
+    .masonry-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .masonry-card:hover img { transform: scale(1.05); }
+    .masonry-always {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(6,14,28,0.96) 0%, transparent 70%);
+      padding: 24px;
+    }
+    .masonry-loc {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+    .masonry-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .masonry-hover {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,57,200,0.96) 0%, rgba(0,87,255,0.7) 60%, transparent 100%);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+    }
+    .masonry-card:hover .masonry-hover { transform: translateY(0); }
+    .masonry-hover h4 { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+    .masonry-hover .meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .masonry-hover .meta span {
+      font-size: 12px;
+      color: rgba(255,255,255,0.8);
+      background: rgba(255,255,255,0.15);
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+    .masonry-hover a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.5);
+      padding-bottom: 2px;
+    }
+    .project-badge {
+      position: absolute;
+      top: 16px; right: 16px;
+      background: rgba(255,215,0,0.15);
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* LOAD MORE */
+    .load-more-wrap {
+      text-align: center;
+      padding: 20px 0 60px;
+    }
+    .load-more-btn {
+      padding: 16px 48px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .load-more-btn:hover {
+      border-color: var(--accent);
+      color: var(--white);
+      box-shadow: var(--glow-shadow);
+    }
+
+    @media (max-width: 1199px) {
+      .masonry-grid { grid-template-columns: repeat(2, 1fr); }
+      .masonry-card.span2 { grid-column: span 2; }
+      .masonry-section { padding: 60px 40px; }
+    }
+    @media (max-width: 768px) {
+      .masonry-grid { grid-template-columns: 1fr; }
+      .masonry-card.span2 { grid-column: span 1; }
+      .masonry-card.tall { grid-row: span 1; }
+      .masonry-section { padding: 60px 24px; }
+      .proj-hero-grid { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="loader"><div class="loader-inner"><div class="nav-logo">PIXON<span>.</span></div><div class="loader-ring"></div></div></div>
+  <div class="cursor-dot"></div><div class="cursor-ring"></div>
+  <div id="scroll-progress"></div>
+
+  <nav class="navbar scrolled">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon">⬛</div>PIXON<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+      <li><a href="products.html">Products</a></li><li><a href="solutions.html">Solutions</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li><li><a href="news.html">News</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Get a Quote</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+  <nav class="mobile-nav" id="mobile-nav">
+    <a href="index.html">Home</a><a href="about.html">About Us</a><a href="products.html">Products</a>
+    <a href="solutions.html">Solutions</a><a href="projects.html">Projects</a><a href="news.html">News</a>
+    <a href="contact.html">Contact Us</a><a href="contact.html" class="nav-cta-mobile">Get a Quote</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="proj-hero">
+    <div class="proj-hero-grid">
+      <div style="background-image:url('assets/images/project_mall.jpg')"></div>
+      <div style="background-image:url('assets/images/project_concert.jpg')"></div>
+      <div style="background-image:url('assets/images/solution_stadium.jpg')"></div>
+      <div style="background-image:url('assets/images/project_airport.jpg')"></div>
+      <div style="background-image:url('assets/images/solution_retail.jpg')"></div>
+      <div style="background-image:url('assets/images/hero_bg.jpg')"></div>
+    </div>
+    <div class="proj-hero-overlay"></div>
+    <div class="proj-hero-content">
+      <div class="section-tag" style="justify-content:center">Portfolio</div>
+      <h1 class="section-title anim-fade-up" style="font-size:clamp(44px,7vw,80px)">OUR <span class="highlight">PROJECTS</span></h1>
+      <p class="proj-counter anim-fade-up delay-2">◆ 2,000+ Installations Worldwide</p>
+      <div class="proj-filter anim-fade-up delay-4">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="retail">Retail</button>
+        <button class="filter-btn" data-filter="corporate">Corporate</button>
+        <button class="filter-btn" data-filter="sports">Sports</button>
+        <button class="filter-btn" data-filter="events">Events</button>
+        <button class="filter-btn" data-filter="dooh">DOOH</button>
+        <button class="filter-btn" data-filter="outdoor">Outdoor</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MASONRY GRID -->
+  <section class="masonry-section">
+    <div class="masonry-grid">
+
+      <div class="masonry-card span2 reveal">
+        <img src="assets/images/project_mall.jpg" alt="Dubai Mall">
+        <div class="project-badge">★ Featured</div>
+        <div class="masonry-always">
+          <div class="masonry-loc">📍 Dubai, UAE</div>
+          <div class="masonry-name">Dubai Mall Grand Atrium</div>
+        </div>
+        <div class="masonry-hover">
+          <h4>Dubai Mall Grand Atrium LED</h4>
+          <div class="meta"><span>Retail</span><span>Indoor P2.5</span><span>800m² Install</span></div>
+          <a href="contact.html">View Case Study →</a>
+        </div>
+      </div>
+
+      <div class="masonry-card tall reveal delay-1">
+        <img src="assets/images/project_concert.jpg" alt="Concert Stage">
+        <div class="masonry-always">
+          <div class="masonry-loc">📍 Abu Dhabi, UAE</div>
+          <div class="masonry-name">Grand Concert Stage</div>
+        </div>
+        <div class="masonry-hover">
+          <h4>Grand Concert Stage LED</h4>
+          <div class="meta"><span>Events</span><span>Rental P3.9</span><span>1200m²</span></div>
+          <a href="contact.html">View Case Study →</a>
+        </div>
+      </div>
+
+      <div class="masonry-card reveal delay-2">
+        <img src="assets/images/solution_stadium.jpg" alt="Stadium">
+        <div class="project-badge">★ Featured</div>
+        <div class="masonry-always">
+          <div class="masonry-loc">📍 Riyadh, KSA</div>
+          <div class="masonry-name">Al-Nassr Stadium</div>
+        </div>
+        <div class="masonry-hover">
+          <h4>Al-Nassr Stadium Perimeter</h4>
+          <div class="meta"><span>Sports</span><span>Perimeter P8</span></div>
+          <a href="contact.html">View Case Study →</a>
+        </div>
+      </div>
+
+      <div class="masonry-card reveal delay-3">
+        <img src="assets/images/solution_retail.jpg" alt="Retail">
+        <div class="masonry-always">
+          <div class="masonry-loc">📍 Dubai, UAE</div>
+          <div class="masonry-name">Luxury Retail Corridor</div>
+        </div>
+        <div class="masonry-hover">
+          <h4>DIFC Luxury Retail Display</h4>
+          <div class="meta"><span>Retail</span><span>Transparent P3.9</span></div>
+          <a href="contact.html">View Case Study →</a>
+        </div>
+      </div>
+
+      <div class="masonry-card span2 reveal delay-2">
+        <img src="assets/images/project_airport.jpg" alt="Airport">
+        <div class="masonry-always">
+          <div class="masonry-loc">📍 Dubai, UAE</div>
+          <div class="masonry-name">Dubai Airport Terminal 3</div>
+        </div>
+        <div class="masonry-hover">
+          <h4>DXB Airport T3 DOOH Network</h4>
+          <div class="meta"><span>DOOH</span><span>Outdoor P6</span><span>42 Screens</span></div>
+          <a href="contact.html">View Case Study →</a>
+        </div>
+      </div>
+
+      <div class="masonry-card reveal delay-4">
+        <img src="assets/images/about_hero.jpg" alt="Corporate">
+        <div class="masonry-always">
+          <div class="masonry-loc">📍 Abu Dhabi, UAE</div>
+          <div class="masonry-name">ADNOC HQ Lobby</div>
+        </div>
+        <div class="masonry-hover">
+          <h4>ADNOC HQ Command Room</h4>
+          <div class="meta"><span>Corporate</span><span>Indoor P1.56</span></div>
+          <a href="contact.html">View Case Study →</a>
+        </div>
+      </div>
+
+      <div class="masonry-card reveal delay-5">
+        <img src="assets/images/hero_bg.jpg" alt="Stadium">
+        <div class="masonry-always">
+          <div class="masonry-loc">📍 Doha, Qatar</div>
+          <div class="masonry-name">Qatar World Cup Venue</div>
+        </div>
+        <div class="masonry-hover">
+          <h4>Qatar WC Stadium Perimeter</h4>
+          <div class="meta"><span>Sports</span><span>Perimeter P6</span></div>
+          <a href="contact.html">View Case Study →</a>
+        </div>
+      </div>
+
+      <div class="masonry-card reveal delay-3">
+        <img src="assets/images/product_outdoor.jpg" alt="Outdoor">
+        <div class="masonry-always">
+          <div class="masonry-loc">📍 Dubai, UAE</div>
+          <div class="masonry-name">Sheikh Zayed Road Billboard</div>
+        </div>
+        <div class="masonry-hover">
+          <h4>SZR Outdoor Billboard</h4>
+          <div class="meta"><span>Outdoor</span><span>P8</span><span>DOOH</span></div>
+          <a href="contact.html">View Case Study →</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- LOAD MORE -->
+    <div class="load-more-wrap">
+      <button class="load-more-btn" id="load-more">
+        <span>⬇</span> Load More Projects
+      </button>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <div class="stats-strip">
+    <div class="stat-item reveal">
+      <div class="stat-icon">🌍</div>
+      <div class="stat-number"><span class="counter" data-target="40" data-suffix="+">0</span></div>
+      <div class="stat-label">Countries</div>
+    </div>
+    <div class="stat-item reveal delay-1">
+      <div class="stat-icon">🏭</div>
+      <div class="stat-number"><span class="counter" data-target="8">0</span></div>
+      <div class="stat-label">Industries</div>
+    </div>
+    <div class="stat-item reveal delay-2">
+      <div class="stat-icon">📺</div>
+      <div class="stat-number"><span class="counter" data-target="6">0</span></div>
+      <div class="stat-label">Product Families</div>
+    </div>
+    <div class="stat-item reveal delay-3">
+      <div class="stat-icon">📅</div>
+      <div class="stat-number">2013<span>–Now</span></div>
+      <div class="stat-label">Year Range</div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta-banner">
+    <h2 class="section-title reveal">Your Project Could Be <span class="highlight">Next</span></h2>
+    <p class="reveal">Join 2,000+ satisfied clients who trusted Pixon Technologies for their LED display needs.</p>
+    <div class="cta-buttons reveal">
+      <a href="contact.html" class="btn btn-primary">Start Your Project →</a>
+      <a href="solutions.html" class="btn btn-ghost">Explore Solutions</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:16px"><div class="nav-logo-icon">⬛</div>PIXON<span>.</span></div>
+        <p class="footer-tagline">Premium LED display solutions engineered for the Middle East.</p>
+        <div class="social-icons">
+          <a href="#" class="social-icon">in</a><a href="#" class="social-icon">📸</a>
+          <a href="#" class="social-icon">▶</a><a href="#" class="social-icon">f</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Quick Links</h4><ul>
+        <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+        <li><a href="solutions.html">Solutions</a></li><li><a href="projects.html">Projects</a></li>
+        <li><a href="news.html">News</a></li><li><a href="contact.html">Contact Us</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Products</h4><ul>
+        <li><a href="products.html">Indoor LED</a></li><li><a href="products.html">Outdoor LED</a></li>
+        <li><a href="products.html">Transparent LED</a></li><li><a href="products.html">Flexible LED</a></li>
+        <li><a href="products.html">Sports LED</a></li><li><a href="products.html">Creative LED</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Contact Info</h4>
+        <div class="footer-contact-item"><span class="footer-contact-icon">📍</span><span class="footer-contact-text">Office 1204, Business Bay Tower,<br>Dubai, UAE</span></div>
+        <div class="footer-contact-item"><span class="footer-contact-icon">📞</span><span class="footer-contact-text">+971 4 123 4567</span></div>
+        <div class="footer-contact-item"><span class="footer-contact-icon">✉️</span><span class="footer-contact-text">info@pixontech.ae</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>Pixon Technologies</span>. All rights reserved. Built in 🇦🇪 UAE.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

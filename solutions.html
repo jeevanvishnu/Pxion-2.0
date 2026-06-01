@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solutions — Pixon Technologies | LED Display for Every Industry</title>
+  <meta name="description" content="LED display solutions for retail, corporate, sports stadiums, events, DOOH, and broadcast — tailored for the Middle East market by Pixon Technologies.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    /* SOLUTIONS PAGE */
+    .sol-hero {
+      height: 52vh;
+      min-height: 420px;
+      padding-top: var(--nav-height);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .sol-hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('assets/images/project_mall.jpg') center/cover no-repeat;
+      background-attachment: fixed;
+    }
+    .sol-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(10,22,40,0.9) 0%, rgba(0,87,255,0.1) 100%);
+    }
+
+    /* INDUSTRY GRID */
+    .industry-grid-section { background: var(--primary); }
+    .industry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 60px;
+    }
+    .industry-tile {
+      position: relative;
+      height: 280px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .industry-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .industry-tile:hover img { transform: scale(1.08); }
+    .industry-tile-base {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,22,40,0.9) 30%, rgba(10,22,40,0.3) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      transition: opacity 0.35s ease;
+    }
+    .industry-tile-icon {
+      font-size: 28px;
+      filter: drop-shadow(0 0 8px rgba(0,87,255,0.8));
+    }
+    .industry-tile-name {
+      font-family: var(--font-display);
+      font-size: 26px;
+      letter-spacing: 0.04em;
+      color: var(--white);
+    }
+    .industry-tile-hover {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,57,200,0.97) 0%, rgba(0,87,255,0.8) 60%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+    }
+    .industry-tile:hover .industry-tile-hover { transform: translateY(0); }
+    .industry-tile-hover h4 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .industry-tile-hover p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+    .industry-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.5);
+      padding-bottom: 2px;
+    }
+
+    /* TAB SECTION */
+    .tab-section {
+      background: var(--surface);
+    }
+    .tab-section-inner { max-width: 1400px; margin: 0 auto; }
+    .solution-tab-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .solution-tab-left h3 {
+      font-family: var(--font-display);
+      font-size: 32px;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .solution-tab-left p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+    .recommended-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .recommended-products {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rec-product-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(0,87,255,0.08);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--ice);
+      transition: all 0.25s;
+    }
+    .rec-product-link:hover {
+      border-color: var(--accent);
+      color: var(--white);
+      background: rgba(0,87,255,0.15);
+    }
+    .rec-product-link span { font-size: 18px; }
+    .solution-showcase {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      height: 420px;
+    }
+    .solution-showcase img { width: 100%; height: 100%; object-fit: cover; }
+    .solution-stats-box {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(0,87,255,0.9);
+      backdrop-filter: blur(8px);
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+    .solution-stats-box .stat-val {
+      font-family: var(--font-display);
+      font-size: 32px;
+      color: var(--white);
+      letter-spacing: 0.04em;
+    }
+    .solution-stats-box .stat-lab {
+      font-size: 12px;
+      color: rgba(255,255,255,0.8);
+    }
+
+    /* PROCESS SECTION */
+    .process-section { background: var(--primary); }
+
+    @media (max-width: 1199px) {
+      .industry-grid { grid-template-columns: repeat(2, 1fr); }
+      .solution-tab-content { grid-template-columns: 1fr; gap: 40px; }
+      .solution-showcase { height: 300px; }
+    }
+    @media (max-width: 768px) {
+      .industry-grid { grid-template-columns: 1fr; }
+      .industry-tile { height: 240px; }
+      .timeline { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="loader"><div class="loader-inner"><div class="nav-logo">PIXON<span>.</span></div><div class="loader-ring"></div></div></div>
+  <div class="cursor-dot"></div><div class="cursor-ring"></div>
+  <div id="scroll-progress"></div>
+
+  <nav class="navbar scrolled">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon">⬛</div>PIXON<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+      <li><a href="products.html">Products</a></li><li><a href="solutions.html" class="active">Solutions</a></li>
+      <li><a href="projects.html">Projects</a></li><li><a href="news.html">News</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Get a Quote</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+  <nav class="mobile-nav" id="mobile-nav">
+    <a href="index.html">Home</a><a href="about.html">About Us</a><a href="products.html">Products</a>
+    <a href="solutions.html">Solutions</a><a href="projects.html">Projects</a><a href="news.html">News</a>
+    <a href="contact.html">Contact Us</a><a href="contact.html" class="nav-cta-mobile">Get a Quote</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="sol-hero">
+    <div class="sol-hero-bg"></div>
+    <div class="sol-hero-overlay"></div>
+    <div class="page-hero-content">
+      <div class="page-breadcrumb"><a href="index.html">Home</a> &nbsp;›&nbsp; Solutions</div>
+      <h1 class="section-title anim-fade-up" style="font-size:clamp(40px,7vw,80px)">LED SOLUTIONS FOR<br><span class="highlight">EVERY INDUSTRY</span></h1>
+      <span class="draw-line"></span>
+      <p class="section-sub anim-fade-up delay-3">From retail corridors to stadium perimeters — we engineer the display around your vision.</p>
+    </div>
+  </section>
+
+  <!-- INDUSTRY TILES -->
+  <section class="industry-grid-section section">
+    <div class="container">
+      <div class="section-tag reveal">Industries We Serve</div>
+      <h2 class="section-title reveal">SOLUTIONS <span class="highlight">BY INDUSTRY</span></h2>
+      <div class="industry-grid">
+        <div class="industry-tile reveal">
+          <img src="assets/images/solution_retail.jpg" alt="Retail LED">
+          <div class="industry-tile-base">
+            <span class="industry-tile-icon">🛍️</span>
+            <span class="industry-tile-name">Retail &amp; Commercial</span>
+          </div>
+          <div class="industry-tile-hover">
+            <h4>Retail &amp; Commercial</h4>
+            <p>Transform storefronts and shopping corridors with vivid LED displays that stop traffic and boost brand recall by 300%.</p>
+            <span class="industry-link">Explore Solution →</span>
+          </div>
+        </div>
+        <div class="industry-tile reveal delay-1">
+          <img src="assets/images/about_hero.jpg" alt="Corporate LED">
+          <div class="industry-tile-base">
+            <span class="industry-tile-icon">🏢</span>
+            <span class="industry-tile-name">Corporate &amp; Office</span>
+          </div>
+          <div class="industry-tile-hover">
+            <h4>Corporate &amp; Office</h4>
+            <p>Premium LED video walls for lobbies, boardrooms, and collaboration spaces that make a powerful first impression.</p>
+            <span class="industry-link">Explore Solution →</span>
+          </div>
+        </div>
+        <div class="industry-tile reveal delay-2">
+          <img src="assets/images/solution_stadium.jpg" alt="Sports LED">
+          <div class="industry-tile-base">
+            <span class="industry-tile-icon">🏟️</span>
+            <span class="industry-tile-name">Sports &amp; Stadiums</span>
+          </div>
+          <div class="industry-tile-hover">
+            <h4>Sports &amp; Stadiums</h4>
+            <p>Broadcast-ready perimeter displays, scoreboards, and giant screens that electrify the stadium experience.</p>
+            <span class="industry-link">Explore Solution →</span>
+          </div>
+        </div>
+        <div class="industry-tile reveal delay-3">
+          <img src="assets/images/project_concert.jpg" alt="Events LED">
+          <div class="industry-tile-base">
+            <span class="industry-tile-icon">🎪</span>
+            <span class="industry-tile-name">Events &amp; Rental</span>
+          </div>
+          <div class="industry-tile-hover">
+            <h4>Events &amp; Rental</h4>
+            <p>Lightweight, fast-deploy rental LED panels for concerts, exhibitions, product launches, and live events.</p>
+            <span class="industry-link">Explore Solution →</span>
+          </div>
+        </div>
+        <div class="industry-tile reveal delay-4">
+          <img src="assets/images/project_airport.jpg" alt="DOOH LED">
+          <div class="industry-tile-base">
+            <span class="industry-tile-icon">📡</span>
+            <span class="industry-tile-name">DOOH &amp; Advertising</span>
+          </div>
+          <div class="industry-tile-hover">
+            <h4>DOOH &amp; Advertising</h4>
+            <p>High-impact digital out-of-home advertising screens with remote content management and real-time analytics.</p>
+            <span class="industry-link">Explore Solution →</span>
+          </div>
+        </div>
+        <div class="industry-tile reveal delay-5">
+          <img src="assets/images/hero_bg.jpg" alt="Broadcast LED">
+          <div class="industry-tile-base">
+            <span class="industry-tile-icon">📺</span>
+            <span class="industry-tile-name">Broadcast &amp; XR</span>
+          </div>
+          <div class="industry-tile-hover">
+            <h4>Broadcast &amp; XR</h4>
+            <p>LED volumes for virtual production, extended reality (XR) studios, and broadcast backdrops with moiré-free performance.</p>
+            <span class="industry-link">Explore Solution →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABBED SOLUTION DEEP DIVE -->
+  <section class="tab-section section" data-tabs>
+    <div class="container">
+      <div class="section-tag reveal">Deep Dive</div>
+      <h2 class="section-title reveal">SOLUTION <span class="highlight">DETAILS</span></h2>
+      <div class="tab-nav reveal" style="margin-top:40px">
+        <button class="tab-btn active" data-tab="tab-retail">Retail</button>
+        <button class="tab-btn" data-tab="tab-corporate">Corporate</button>
+        <button class="tab-btn" data-tab="tab-sports">Sports</button>
+        <button class="tab-btn" data-tab="tab-events">Events</button>
+        <button class="tab-btn" data-tab="tab-dooh">DOOH</button>
+        <button class="tab-btn" data-tab="tab-broadcast">Broadcast</button>
+      </div>
+
+      <div class="tab-content active solution-tab-content" id="tab-retail">
+        <div class="solution-tab-left">
+          <h3>Retail &amp; Commercial LED</h3>
+          <p>Modern retail demands attention. Our LED display solutions help brands break through the noise with ultra-vivid, eye-catching content that drives foot traffic and increases dwell time.</p>
+          <p>From transparent window displays that showcase products while advertising, to massive atrium LED walls that define destination shopping centers — we engineer retail-optimized displays that balance aesthetics with performance.</p>
+          <div class="recommended-title">Recommended Products</div>
+          <div class="recommended-products">
+            <a href="products.html" class="rec-product-link"><span>✨</span> GlassView T Series — Transparent LED (P3.9)</a>
+            <a href="products.html" class="rec-product-link"><span>📺</span> PixelPro X Series — Indoor LED (P2.5)</a>
+            <a href="products.html" class="rec-product-link"><span>🌟</span> StormGuard O Series — Outdoor LED (P6)</a>
+          </div>
+        </div>
+        <div>
+          <div class="solution-showcase">
+            <img src="assets/images/solution_retail.jpg" alt="Retail Solution">
+            <div class="solution-stats-box">
+              <div class="stat-val">+300%</div>
+              <div class="stat-lab">Brand Recall Increase</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content solution-tab-content" id="tab-corporate">
+        <div class="solution-tab-left">
+          <h3>Corporate &amp; Office LED</h3>
+          <p>First impressions in corporate spaces are everything. Our premium LED video walls transform lobbies and boardrooms into powerful statements of brand authority and technological sophistication.</p>
+          <div class="recommended-title">Recommended Products</div>
+          <div class="recommended-products">
+            <a href="products.html" class="rec-product-link"><span>📺</span> PixelPro X Series — Indoor LED (P1.56)</a>
+            <a href="products.html" class="rec-product-link"><span>🔄</span> CurveForm F Series — Flexible LED</a>
+          </div>
+        </div>
+        <div>
+          <div class="solution-showcase">
+            <img src="assets/images/about_hero.jpg" alt="Corporate Solution">
+            <div class="solution-stats-box">
+              <div class="stat-val">+85%</div>
+              <div class="stat-lab">Client Impression Score</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content solution-tab-content" id="tab-sports">
+        <div class="solution-tab-left">
+          <h3>Sports &amp; Stadium LED</h3>
+          <p>Transform the stadium experience with broadcast-grade perimeter LED boards, giant video scoreboards, and immersive fan zone displays that electrify every match day.</p>
+          <div class="recommended-title">Recommended Products</div>
+          <div class="recommended-products">
+            <a href="products.html" class="rec-product-link"><span>⚡</span> ArenaMax S Series — Sports Perimeter (P8)</a>
+            <a href="products.html" class="rec-product-link"><span>🏟️</span> StormGuard O Series — Outdoor Scoreboard (P6)</a>
+          </div>
+        </div>
+        <div>
+          <div class="solution-showcase">
+            <img src="assets/images/solution_stadium.jpg" alt="Stadium Solution">
+            <div class="solution-stats-box">
+              <div class="stat-val">7680Hz</div>
+              <div class="stat-lab">Broadcast Refresh Rate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content solution-tab-content" id="tab-events">
+        <div class="solution-tab-left">
+          <h3>Events &amp; Rental LED</h3>
+          <p>Fast-deploy, lightweight LED rental systems that go from truck to stage in hours. Our event LED panels are engineered for maximum visual impact with minimum setup complexity.</p>
+          <div class="recommended-title">Recommended Products</div>
+          <div class="recommended-products">
+            <a href="products.html" class="rec-product-link"><span>🎪</span> PixelPro X Series — Indoor Rental (P3.9)</a>
+            <a href="products.html" class="rec-product-link"><span>🌟</span> InfiniteForm C Series — Creative Shapes</a>
+          </div>
+        </div>
+        <div>
+          <div class="solution-showcase">
+            <img src="assets/images/project_concert.jpg" alt="Events Solution">
+            <div class="solution-stats-box">
+              <div class="stat-val">4 hrs</div>
+              <div class="stat-lab">Average Setup Time</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content solution-tab-content" id="tab-dooh">
+        <div class="solution-tab-left">
+          <h3>DOOH &amp; Advertising LED</h3>
+          <p>Command attention on highways, airports, and city centers with high-brightness outdoor LED billboards that deliver your message 24/7 in any weather condition.</p>
+          <div class="recommended-title">Recommended Products</div>
+          <div class="recommended-products">
+            <a href="products.html" class="rec-product-link"><span>📡</span> StormGuard O Series — Outdoor (P6–P10)</a>
+          </div>
+        </div>
+        <div>
+          <div class="solution-showcase">
+            <img src="assets/images/project_airport.jpg" alt="DOOH Solution">
+            <div class="solution-stats-box">
+              <div class="stat-val">6500+</div>
+              <div class="stat-lab">Nits Brightness</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content solution-tab-content" id="tab-broadcast">
+        <div class="solution-tab-left">
+          <h3>Broadcast &amp; XR LED</h3>
+          <p>LED volumes for virtual production studios, XR stages, and broadcast environments. Moiré-free, camera-friendly panels with precise color calibration for broadcast-quality content.</p>
+          <div class="recommended-title">Recommended Products</div>
+          <div class="recommended-products">
+            <a href="products.html" class="rec-product-link"><span>📺</span> PixelPro X Series — Fine Pitch (P1.25)</a>
+            <a href="products.html" class="rec-product-link"><span>🎨</span> InfiniteForm C Series — Custom Curved</a>
+          </div>
+        </div>
+        <div>
+          <div class="solution-showcase">
+            <img src="assets/images/hero_bg.jpg" alt="Broadcast Solution">
+            <div class="solution-stats-box">
+              <div class="stat-val">16-bit</div>
+              <div class="stat-lab">Color Depth</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS SECTION -->
+  <section class="process-section section">
+    <div class="container">
+      <div class="section-tag reveal">Our Process</div>
+      <h2 class="section-title reveal">HOW WE <span class="highlight">DELIVER</span></h2>
+      <div class="timeline" style="margin-top:80px">
+        <div class="timeline-step reveal">
+          <div class="timeline-num">01</div>
+          <div class="timeline-icon">💬</div>
+          <div class="timeline-title">Consultation</div>
+          <div class="timeline-desc">We begin with a detailed site survey and needs analysis to understand your space, content, and goals.</div>
+        </div>
+        <div class="timeline-step reveal delay-2">
+          <div class="timeline-num">02</div>
+          <div class="timeline-icon">📐</div>
+          <div class="timeline-title">Design &amp; Engineering</div>
+          <div class="timeline-desc">Our engineers design the optimal LED configuration, structural mounting, and content management system.</div>
+        </div>
+        <div class="timeline-step reveal delay-4">
+          <div class="timeline-num">03</div>
+          <div class="timeline-icon">🏭</div>
+          <div class="timeline-title">Manufacturing</div>
+          <div class="timeline-desc">Custom-built and quality-tested at our partner facilities to your exact specifications and pixel-perfect standards.</div>
+        </div>
+        <div class="timeline-step reveal delay-6">
+          <div class="timeline-num">04</div>
+          <div class="timeline-icon">🚀</div>
+          <div class="timeline-title">Installation &amp; Support</div>
+          <div class="timeline-desc">Certified technicians handle installation, calibration, and handover — with ongoing 24/7 remote support.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner">
+    <h2 class="section-title reveal">Tell Us About <span class="highlight">Your Project</span></h2>
+    <p class="reveal">Our solutions team is ready to help you design the perfect LED installation — from first idea to final pixel.</p>
+    <div class="cta-buttons reveal">
+      <a href="contact.html" class="btn btn-primary">Start Your Project →</a>
+      <a href="products.html" class="btn btn-ghost">Browse Products</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:16px"><div class="nav-logo-icon">⬛</div>PIXON<span>.</span></div>
+        <p class="footer-tagline">Premium LED display solutions engineered for the Middle East.</p>
+        <div class="social-icons">
+          <a href="#" class="social-icon">in</a><a href="#" class="social-icon">📸</a>
+          <a href="#" class="social-icon">▶</a><a href="#" class="social-icon">f</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Quick Links</h4><ul>
+        <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+        <li><a href="solutions.html">Solutions</a></li><li><a href="projects.html">Projects</a></li>
+        <li><a href="news.html">News</a></li><li><a href="contact.html">Contact Us</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Products</h4><ul>
+        <li><a href="products.html">Indoor LED</a></li><li><a href="products.html">Outdoor LED</a></li>
+        <li><a href="products.html">Transparent LED</a></li><li><a href="products.html">Flexible LED</a></li>
+        <li><a href="products.html">Sports LED</a></li><li><a href="products.html">Creative LED</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Contact Info</h4>
+        <div class="footer-contact-item"><span class="footer-contact-icon">📍</span><span class="footer-contact-text">Office 1204, Business Bay Tower,<br>Dubai, UAE</span></div>
+        <div class="footer-contact-item"><span class="footer-contact-icon">📞</span><span class="footer-contact-text">+971 4 123 4567</span></div>
+        <div class="footer-contact-item"><span class="footer-contact-icon">✉️</span><span class="footer-contact-text">info@pixontech.ae</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>Pixon Technologies</span>. All rights reserved. Built in 🇦🇪 UAE.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

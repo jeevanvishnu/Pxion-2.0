@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixon Technologies — Premium LED Display Solutions UAE</title>
+  <meta name="description" content="Pixon Technologies delivers premium LED display solutions for retail, stadiums, events, and architecture across UAE and GCC. Indoor, outdoor, transparent, and flexible LED screens.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    /* HOME PAGE SPECIFIC */
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      min-height: 700px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('assets/images/hero_bg.jpg') center/cover no-repeat;
+      overflow: hidden;
+    }
+    .hero-bg video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(10,22,40,0.90) 0%, rgba(0,87,255,0.12) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 24px;
+      max-width: 900px;
+    }
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+      animation: fadeInUp 0.8s ease 0.3s both;
+    }
+    .hero-label span { color: var(--accent); font-size: 16px; }
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(64px, 10vw, 110px);
+      line-height: 0.95;
+      letter-spacing: 0.03em;
+      color: var(--white);
+      margin-bottom: 28px;
+      animation: fadeInUp 0.8s ease 0.5s both;
+    }
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 20px);
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+      animation: fadeInUp 0.8s ease 0.7s both;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.8s ease 0.9s both;
+    }
+
+    /* PRODUCTS SECTION */
+    .products-section { background: var(--primary); }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 60px;
+    }
+    .product-preview-card {
+      background: rgba(0,87,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    .product-preview-card:hover {
+      border-color: rgba(0,87,255,0.5);
+      box-shadow: 0 0 40px rgba(0,87,255,0.3), 0 20px 60px rgba(0,0,0,0.4);
+      transform: translateY(-8px);
+    }
+    .product-img-wrap {
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+    }
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .product-preview-card:hover .product-img-wrap img { transform: scale(1.06); }
+    .product-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,22,40,0.7) 0%, transparent 60%);
+    }
+    .product-card-body {
+      padding: 24px;
+    }
+    .product-card-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+    .product-card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+    .product-card-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s;
+    }
+    .product-card-link:hover { gap: 10px; }
+
+    /* SOLUTIONS */
+    .solutions-section {
+      background: var(--primary);
+      position: relative;
+    }
+    .solutions-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(0,87,255,0.04) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0,87,255,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+    .solutions-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-top: 60px;
+    }
+    .solution-list { display: flex; flex-direction: column; gap: 0; }
+    .solution-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.3s;
+      border-radius: 8px;
+      position: relative;
+    }
+    .solution-item:hover, .solution-item.active {
+      background: rgba(0,87,255,0.08);
+      border-bottom-color: var(--accent);
+      padding-left: 32px;
+    }
+    .solution-item-name {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ice);
+      transition: color 0.3s;
+    }
+    .solution-item.active .solution-item-name,
+    .solution-item:hover .solution-item-name { color: var(--white); }
+    .solution-arrow {
+      font-size: 20px;
+      color: var(--accent);
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      transform: translateX(-8px);
+    }
+    .solution-item.active .solution-arrow,
+    .solution-item:hover .solution-arrow { opacity: 1; transform: translateX(0); }
+    .solution-display {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      height: 500px;
+      box-shadow: 0 0 60px rgba(0,87,255,0.25), 0 40px 80px rgba(0,0,0,0.4);
+      border: 1px solid var(--border);
+    }
+    .solution-display img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.3s ease;
+    }
+    .solution-display-frame {
+      position: absolute;
+      inset: 0;
+      border: 2px solid rgba(0,87,255,0.3);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    /* PROJECTS SECTION */
+    .projects-section { background: var(--surface); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 60px;
+    }
+    .project-card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      height: 320px;
+      cursor: pointer;
+    }
+    .project-card.featured { grid-column: span 2; height: 400px; }
+    .project-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .project-card:hover img { transform: scale(1.05); }
+    .project-always-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(6,14,28,0.95) 0%, transparent 70%);
+      padding: 28px;
+    }
+    .project-location {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .project-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .project-badge {
+      position: absolute;
+      top: 16px; right: 16px;
+      background: rgba(255,215,0,0.15);
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+    .project-reveal {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(0,57,200,0.97), rgba(0,87,255,0.7), transparent);
+      padding: 28px;
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+    }
+    .project-card:hover .project-reveal { transform: translateY(0); }
+    .project-card:hover .project-always-overlay { opacity: 0; }
+    .project-reveal h4 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .project-reveal p { font-size: 13px; color: rgba(255,255,255,0.8); margin-bottom: 12px; }
+    .project-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.4);
+      padding-bottom: 2px;
+    }
+
+    /* WHY CHOOSE US */
+    .why-section { background: var(--primary); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 60px;
+    }
+    .why-card {
+      padding: 36px 28px;
+      background: rgba(0,87,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: all 0.35s ease;
+    }
+    .why-card:hover {
+      background: rgba(0,87,255,0.1);
+      border-color: rgba(0,87,255,0.5);
+      box-shadow: var(--glow-shadow);
+      transform: translateY(-4px);
+    }
+    .why-icon {
+      font-size: 36px;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 10px rgba(0,87,255,0.7));
+    }
+    .why-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+    .why-desc { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+    /* PROJECTS CTA ROW */
+    .section-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1199px) {
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .project-card.featured { grid-column: span 2; }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .solutions-layout { grid-template-columns: 1fr; }
+      .solution-display { height: 280px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-card.featured { grid-column: span 1; height: 280px; }
+      .project-card { height: 260px; }
+      .why-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="nav-logo">PIXON<span>.</span></div>
+      <div class="loader-ring"></div>
+    </div>
+  </div>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- SCROLL PROGRESS -->
+  <div id="scroll-progress"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">⬛</div>
+      PIXON<span>.</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="solutions.html">Solutions</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="news.html">News</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Get a Quote</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+  <nav class="mobile-nav" id="mobile-nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="products.html">Products</a>
+    <a href="solutions.html">Solutions</a>
+    <a href="projects.html">Projects</a>
+    <a href="news.html">News</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="contact.html" class="nav-cta-mobile">Get a Quote</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <video autoplay muted loop playsinline poster="assets/images/hero_bg.jpg">
+        <source src="assets/Hero.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-label"><span>◆</span> LED Display Solutions</div>
+      <h1 class="hero-headline">
+        ILLUMINATE<br>
+        <span class="shimmer-text">EVERY VISION</span>
+      </h1>
+      <p class="hero-sub">Premium LED display solutions for retail, events, stadiums, and architecture — engineered for the Middle East.</p>
+      <div class="hero-buttons">
+        <a href="products.html" class="btn btn-primary">Explore Products →</a>
+        <a href="projects.html" class="btn btn-ghost">View Projects</a>
+      </div>
+    </div>
+
+    <!-- Floating Specs -->
+    <div class="floating-specs">P1.25 — P10 &nbsp;|&nbsp; Indoor &amp; Outdoor &nbsp;|&nbsp; Custom Builds</div>
+
+    <!-- Neon Counter -->
+    <div class="neon-counter">
+      <strong><span class="counter" data-target="2000" data-suffix="+">0+</span></strong>
+      Screens Installed
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+      <span class="scroll-label">SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <div class="stats-strip">
+    <div class="stat-item reveal">
+      <div class="stat-icon">🏆</div>
+      <div class="stat-number"><span class="counter" data-target="12" data-suffix="+">0</span></div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-icon">📺</div>
+      <div class="stat-number"><span class="counter" data-target="2000" data-suffix="+">0</span></div>
+      <div class="stat-label">Projects Completed</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-icon">🌍</div>
+      <div class="stat-number"><span class="counter" data-target="40" data-suffix="+">0</span></div>
+      <div class="stat-label">Countries Served</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-icon">⚡</div>
+      <div class="stat-number">24<span>/7</span></div>
+      <div class="stat-label">Support Available</div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS PREVIEW -->
+  <section class="products-section section">
+    <div class="container">
+      <div class="section-tag reveal">Our Products</div>
+      <h2 class="section-title reveal">OUR <span class="highlight">PRODUCT RANGE</span></h2>
+      <p class="section-sub reveal">From intimate retail environments to stadium-scale installations — we have the right display for every application.</p>
+
+      <div class="products-grid">
+        <div class="product-preview-card reveal">
+          <div class="product-img-wrap">
+            <img src="assets/images/product_indoor.jpg" alt="Indoor LED Display" loading="lazy">
+            <div class="product-img-overlay"></div>
+          </div>
+          <div class="product-card-body">
+            <div class="tag-pill" style="margin-bottom:12px">Indoor</div>
+            <div class="product-card-name">Indoor LED Displays</div>
+            <div class="product-card-desc">Ultra-fine pixel pitch panels from P1.25 to P4 for boardrooms, lobbies, and retail interiors.</div>
+            <a href="products.html" class="product-card-link">View Products →</a>
+          </div>
+        </div>
+        <div class="product-preview-card reveal delay-1">
+          <div class="product-img-wrap">
+            <img src="assets/images/product_outdoor.jpg" alt="Outdoor LED Display" loading="lazy">
+            <div class="product-img-overlay"></div>
+          </div>
+          <div class="product-card-body">
+            <div class="tag-pill" style="margin-bottom:12px">Outdoor</div>
+            <div class="product-card-name">Outdoor LED Billboards</div>
+            <div class="product-card-desc">Weather-resistant, ultra-bright displays engineered for harsh GCC climates with 6000+ nits brightness.</div>
+            <a href="products.html" class="product-card-link">View Products →</a>
+          </div>
+        </div>
+        <div class="product-preview-card reveal delay-2">
+          <div class="product-img-wrap">
+            <img src="assets/images/product_transparent.jpg" alt="Transparent LED Display" loading="lazy">
+            <div class="product-img-overlay"></div>
+          </div>
+          <div class="product-card-body">
+            <div class="tag-pill" style="margin-bottom:12px">Transparent</div>
+            <div class="product-card-name">Transparent LED Screens</div>
+            <div class="product-card-desc">See-through LED glass for storefront windows and architectural facades with 70%+ transparency.</div>
+            <a href="products.html" class="product-card-link">View Products →</a>
+          </div>
+        </div>
+        <div class="product-preview-card reveal delay-3">
+          <div class="product-img-wrap">
+            <img src="assets/images/product_flexible.jpg" alt="Flexible LED" loading="lazy">
+            <div class="product-img-overlay"></div>
+          </div>
+          <div class="product-card-body">
+            <div class="tag-pill" style="margin-bottom:12px">Flexible</div>
+            <div class="product-card-name">Flexible LED Displays</div>
+            <div class="product-card-desc">Bendable, curved LED modules for creative installations, columns, and unique architectural shapes.</div>
+            <a href="products.html" class="product-card-link">View Products →</a>
+          </div>
+        </div>
+        <div class="product-preview-card reveal delay-4">
+          <div class="product-img-wrap">
+            <img src="assets/images/product_sports.jpg" alt="Sports LED" loading="lazy">
+            <div class="product-img-overlay"></div>
+          </div>
+          <div class="product-card-body">
+            <div class="tag-pill" style="margin-bottom:12px">Sports</div>
+            <div class="product-card-name">Sports LED Perimeters</div>
+            <div class="product-card-desc">Stadium-grade LED perimeter boards and scoreboards engineered for live sports broadcasting.</div>
+            <a href="products.html" class="product-card-link">View Products →</a>
+          </div>
+        </div>
+        <div class="product-preview-card reveal delay-5">
+          <div class="product-img-wrap">
+            <img src="assets/images/product_indoor.jpg" alt="Creative LED" loading="lazy">
+            <div class="product-img-overlay"></div>
+          </div>
+          <div class="product-card-body">
+            <div class="tag-pill" style="margin-bottom:12px">Creative</div>
+            <div class="product-card-name">Creative LED Solutions</div>
+            <div class="product-card-desc">Custom-shaped LED installations, 3D anamorphic displays, and immersive experience installations.</div>
+            <a href="products.html" class="product-card-link">View Products →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTIONS -->
+  <section class="solutions-section section">
+    <div class="container">
+      <div class="section-tag reveal">Industry Solutions</div>
+      <h2 class="section-title reveal">BUILT FOR <span class="highlight">EVERY INDUSTRY</span></h2>
+      <div class="solutions-layout">
+        <div class="solution-list reveal-left">
+          <div class="solution-item active" data-img="assets/images/solution_retail.jpg">
+            <span class="solution-item-name">🛍️ &nbsp; Retail &amp; Commercial</span>
+            <span class="solution-arrow">→</span>
+          </div>
+          <div class="solution-item" data-img="assets/images/about_hero.jpg">
+            <span class="solution-item-name">🏢 &nbsp; Corporate &amp; Office</span>
+            <span class="solution-arrow">→</span>
+          </div>
+          <div class="solution-item" data-img="assets/images/solution_stadium.jpg">
+            <span class="solution-item-name">🏟️ &nbsp; Sports &amp; Stadiums</span>
+            <span class="solution-arrow">→</span>
+          </div>
+          <div class="solution-item" data-img="assets/images/project_concert.jpg">
+            <span class="solution-item-name">🎪 &nbsp; Events &amp; Rental</span>
+            <span class="solution-arrow">→</span>
+          </div>
+          <div class="solution-item" data-img="assets/images/project_airport.jpg">
+            <span class="solution-item-name">📡 &nbsp; DOOH &amp; Advertising</span>
+            <span class="solution-arrow">→</span>
+          </div>
+          <div class="solution-item" data-img="assets/images/hero_bg.jpg">
+            <span class="solution-item-name">📺 &nbsp; Broadcast &amp; XR</span>
+            <span class="solution-arrow">→</span>
+          </div>
+        </div>
+        <div class="solution-display reveal-right">
+          <img src="assets/images/solution_retail.jpg" alt="Solution" id="solution-main-img">
+          <div class="solution-display-frame"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PROJECTS -->
+  <section class="projects-section section">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <div class="section-tag reveal">Portfolio</div>
+          <h2 class="section-title reveal">PROJECTS THAT DEFINE <span class="highlight">EXCELLENCE</span></h2>
+        </div>
+        <a href="projects.html" class="btn btn-outline-blue reveal">View All Projects →</a>
+      </div>
+      <div class="projects-grid" style="margin-top:60px">
+        <div class="project-card featured reveal">
+          <img src="assets/images/project_mall.jpg" alt="Mall LED Project">
+          <div class="project-badge">★ Featured</div>
+          <div class="project-always-overlay">
+            <div class="project-location">📍 Dubai Mall, UAE</div>
+            <div class="project-name">Dubai Mall Atrium LED Wall</div>
+          </div>
+          <div class="project-reveal">
+            <h4>Dubai Mall Atrium LED Wall</h4>
+            <p>Industry: Retail &nbsp;|&nbsp; Product: Indoor P2.5</p>
+            <a href="projects.html" class="project-link">View Case Study →</a>
+          </div>
+        </div>
+        <div class="project-card reveal delay-2">
+          <img src="assets/images/project_concert.jpg" alt="Concert LED">
+          <div class="project-always-overlay">
+            <div class="project-location">📍 Abu Dhabi, UAE</div>
+            <div class="project-name">Grand Concert Stage</div>
+          </div>
+          <div class="project-reveal">
+            <h4>Grand Concert Stage</h4>
+            <p>Industry: Events &nbsp;|&nbsp; Product: Rental P3.9</p>
+            <a href="projects.html" class="project-link">View Case Study →</a>
+          </div>
+        </div>
+        <div class="project-card reveal delay-3">
+          <img src="assets/images/solution_stadium.jpg" alt="Stadium LED">
+          <div class="project-always-overlay">
+            <div class="project-location">📍 Riyadh, KSA</div>
+            <div class="project-name">Al-Nassr Stadium Perimeter</div>
+          </div>
+          <div class="project-reveal">
+            <h4>Al-Nassr Stadium Perimeter</h4>
+            <p>Industry: Sports &nbsp;|&nbsp; Product: Sports P8</p>
+            <a href="projects.html" class="project-link">View Case Study →</a>
+          </div>
+        </div>
+        <div class="project-card reveal delay-4">
+          <img src="assets/images/project_airport.jpg" alt="Airport LED">
+          <div class="project-always-overlay">
+            <div class="project-location">📍 Dubai, UAE</div>
+            <div class="project-name">DXB Airport Terminal 3</div>
+          </div>
+          <div class="project-reveal">
+            <h4>DXB Airport Terminal 3</h4>
+            <p>Industry: DOOH &nbsp;|&nbsp; Product: Outdoor P6</p>
+            <a href="projects.html" class="project-link">View Case Study →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="why-section section">
+    <div class="container">
+      <div class="section-tag reveal">Why Pixon</div>
+      <h2 class="section-title reveal">WHY <span class="highlight">CHOOSE US</span></h2>
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <div class="why-icon">🏅</div>
+          <div class="why-title">Premium Quality</div>
+          <div class="why-desc">Grade-A LED chips from industry-leading manufacturers with 100,000+ hours of operational lifetime.</div>
+        </div>
+        <div class="why-card reveal delay-1">
+          <div class="why-icon">🔧</div>
+          <div class="why-title">Certified Technicians</div>
+          <div class="why-desc">Our team of 50+ certified engineers ensure flawless installation, calibration, and commissioning.</div>
+        </div>
+        <div class="why-card reveal delay-2">
+          <div class="why-icon">⚙️</div>
+          <div class="why-title">Custom Engineering</div>
+          <div class="why-desc">Every project is engineered from scratch — custom shapes, curved surfaces, and creative configurations.</div>
+        </div>
+        <div class="why-card reveal delay-3">
+          <div class="why-icon">🚀</div>
+          <div class="why-title">Fast Delivery</div>
+          <div class="why-desc">Streamlined supply chain and in-country stock ensures delivery within 2–4 weeks for standard products.</div>
+        </div>
+        <div class="why-card reveal delay-4">
+          <div class="why-icon">🛡️</div>
+          <div class="why-title">After-Sales Support</div>
+          <div class="why-desc">3-year comprehensive warranty with 24/7 remote monitoring and on-site response within 4 hours.</div>
+        </div>
+        <div class="why-card reveal delay-5">
+          <div class="why-icon">🇦🇪</div>
+          <div class="why-title">UAE Expertise</div>
+          <div class="why-desc">12+ years serving the GCC market — we understand local standards, climate, and compliance requirements.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTS MARQUEE -->
+  <div class="marquee-wrapper">
+    <div class="marquee-title">Trusted by Industry Leaders</div>
+    <div class="marquee-track">
+      <div class="logo-item">EMAAR</div>
+      <div class="logo-item">ARAMCO</div>
+      <div class="logo-item">ALDAR</div>
+      <div class="logo-item">ETIHAD</div>
+      <div class="logo-item">MERAAS</div>
+      <div class="logo-item">DEWA</div>
+      <div class="logo-item">NAKHEEL</div>
+      <div class="logo-item">DFC</div>
+      <div class="logo-item">ROTANA</div>
+      <div class="logo-item">ACCOR</div>
+      <div class="logo-item">EMAAR</div>
+      <div class="logo-item">ARAMCO</div>
+      <div class="logo-item">ALDAR</div>
+      <div class="logo-item">ETIHAD</div>
+      <div class="logo-item">MERAAS</div>
+      <div class="logo-item">DEWA</div>
+      <div class="logo-item">NAKHEEL</div>
+      <div class="logo-item">DFC</div>
+      <div class="logo-item">ROTANA</div>
+      <div class="logo-item">ACCOR</div>
+    </div>
+  </div>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <h2 class="section-title reveal">Ready to <span class="highlight">Transform</span> Your Space?</h2>
+    <p class="reveal">Tell us your vision — we'll engineer the perfect LED solution from concept to installation.</p>
+    <div class="cta-buttons reveal">
+      <a href="contact.html" class="btn btn-primary">Get a Free Quote →</a>
+      <a href="projects.html" class="btn btn-ghost">See Our Work</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:16px">
+          <div class="nav-logo-icon">⬛</div>
+          PIXON<span>.</span>
+        </div>
+        <p class="footer-tagline">Premium LED display solutions engineered for the Middle East. From retail to stadiums — we illuminate every vision.</p>
+        <div class="social-icons">
+          <a href="#" class="social-icon" title="LinkedIn">in</a>
+          <a href="#" class="social-icon" title="Instagram">📸</a>
+          <a href="#" class="social-icon" title="YouTube">▶</a>
+          <a href="#" class="social-icon" title="Facebook">f</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="solutions.html">Solutions</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="products.html">Indoor LED Displays</a></li>
+          <li><a href="products.html">Outdoor LED Billboards</a></li>
+          <li><a href="products.html">Transparent LED</a></li>
+          <li><a href="products.html">Flexible LED</a></li>
+          <li><a href="products.html">Sports Perimeter LED</a></li>
+          <li><a href="products.html">Creative LED</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">📍</span>
+          <span class="footer-contact-text">Office 1204, Business Bay Tower,<br>Dubai, UAE</span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">📞</span>
+          <span class="footer-contact-text">+971 4 123 4567<br>+971 50 987 6543</span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">✉️</span>
+          <span class="footer-contact-text">info@pixontech.ae<br>sales@pixontech.ae</span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">⏰</span>
+          <span class="footer-contact-text">Sun – Thu: 9AM – 6PM<br>Fri – Sat: 10AM – 2PM</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>Pixon Technologies</span>. All rights reserved. Built in 🇦🇪 UAE.</p>
+      <p><a href="#" style="color:var(--text-muted)">Privacy Policy</a> &nbsp;|&nbsp; <a href="#" style="color:var(--text-muted)">Terms of Use</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Solutions image switcher
+    const solutionItems = document.querySelectorAll('.solution-item');
+    const solutionImg   = document.getElementById('solution-main-img');
+    solutionItems.forEach(item => {
+      item.addEventListener('mouseenter', () => {
+        solutionItems.forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+        solutionImg.style.opacity = '0';
+        setTimeout(() => {
+          solutionImg.src = item.getAttribute('data-img');
+          solutionImg.style.opacity = '1';
+          solutionImg.style.transition = 'opacity 0.3s ease';
+        }, 200);
+      });
+    });
+  </script>
+</body>
+</html>

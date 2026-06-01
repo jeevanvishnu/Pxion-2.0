@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products — Pixon Technologies | Premium LED Display Range</title>
+  <meta name="description" content="Explore Pixon Technologies' complete LED display product range — indoor, outdoor, transparent, flexible, sports, and creative LED solutions for every application.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    /* PRODUCTS PAGE */
+    .products-hero {
+      height: 42vh;
+      min-height: 360px;
+      padding-top: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--surface) 100%);
+    }
+    /* LED Dot pattern */
+    .products-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(0,87,255,0.25) 1px, transparent 1px);
+      background-size: 28px 28px;
+      animation: dotFade 3s ease-in-out infinite;
+    }
+    @keyframes dotFade {
+      0%,100% { opacity: 0.4; }
+      50% { opacity: 0.8; }
+    }
+    .products-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 30%, var(--primary) 80%);
+    }
+    .products-hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 24px;
+    }
+
+    /* FILTER BAR */
+    .filter-bar-wrapper {
+      position: sticky;
+      top: var(--nav-height);
+      z-index: 100;
+      background: rgba(10,22,40,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 60px;
+    }
+    .filter-bar {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      padding: 16px 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .filter-btn {
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+    }
+    .filter-btn:hover { color: var(--white); border-color: var(--accent); }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--white);
+      box-shadow: 0 0 16px rgba(0,87,255,0.4);
+    }
+
+    /* PRODUCTS MAIN GRID */
+    .products-main { background: var(--primary); padding: 80px 60px; }
+    .products-main-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.35s ease;
+    }
+    .product-card:hover {
+      border-color: rgba(0,87,255,0.5);
+      box-shadow: 0 0 40px rgba(0,87,255,0.25), 0 20px 60px rgba(0,0,0,0.4);
+      transform: translateY(-6px);
+    }
+    .product-card-img {
+      position: relative;
+      height: 240px;
+      overflow: hidden;
+    }
+    .product-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover .product-card-img img { transform: scale(1.06); }
+    .product-img-specs {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,87,255,0.88);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .product-card:hover .product-img-specs { opacity: 1; }
+    .product-img-specs span {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--white);
+      letter-spacing: 0.05em;
+    }
+    .product-card-content { padding: 24px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+    .product-series {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+    .product-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+    .spec-pills { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0; }
+    .product-card-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-view-details {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--white);
+      background: var(--accent);
+      padding: 8px 18px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .btn-view-details:hover { background: var(--glow); box-shadow: var(--glow-shadow); }
+    .btn-get-quote {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+    .btn-get-quote:hover { color: var(--glow); }
+
+    /* EXPANDABLE DETAIL */
+    .product-detail-panel {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 40px;
+      display: none;
+    }
+    .product-detail-panel.open { display: block; }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .detail-specs-table { width: 100%; border-collapse: collapse; }
+    .detail-specs-table th, .detail-specs-table td {
+      padding: 10px 16px;
+      font-size: 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-specs-table th { color: var(--accent); font-weight: 600; width: 40%; }
+    .detail-specs-table td { color: var(--text-muted); }
+
+    /* COMPARISON BANNER */
+    .compare-banner {
+      background: var(--accent);
+      padding: 32px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .compare-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(255,255,255,0.06) 0%, transparent 50%);
+    }
+    .compare-banner h3 {
+      font-family: var(--font-display);
+      font-size: 32px;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .compare-banner p { font-size: 15px; color: rgba(255,255,255,0.8); margin-bottom: 20px; }
+
+    @media (max-width: 1199px) {
+      .products-main-grid { grid-template-columns: repeat(2, 1fr); }
+      .filter-bar-wrapper { padding: 0 40px; }
+      .products-main { padding: 60px 40px; }
+    }
+    @media (max-width: 768px) {
+      .products-main-grid { grid-template-columns: 1fr; }
+      .filter-bar-wrapper { padding: 0 16px; }
+      .products-main { padding: 60px 24px; }
+      .compare-banner { padding: 32px 24px; }
+      .detail-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="loader"><div class="loader-inner"><div class="nav-logo">PIXON<span>.</span></div><div class="loader-ring"></div></div></div>
+  <div class="cursor-dot"></div><div class="cursor-ring"></div>
+  <div id="scroll-progress"></div>
+
+  <nav class="navbar scrolled">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon">⬛</div>PIXON<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+      <li><a href="products.html" class="active">Products</a></li><li><a href="solutions.html">Solutions</a></li>
+      <li><a href="projects.html">Projects</a></li><li><a href="news.html">News</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Get a Quote</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+  <nav class="mobile-nav" id="mobile-nav">
+    <a href="index.html">Home</a><a href="about.html">About Us</a><a href="products.html">Products</a>
+    <a href="solutions.html">Solutions</a><a href="projects.html">Projects</a><a href="news.html">News</a>
+    <a href="contact.html">Contact Us</a><a href="contact.html" class="nav-cta-mobile">Get a Quote</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="products-hero">
+    <div class="products-hero-content">
+      <div class="section-tag" style="justify-content:center">Our Products</div>
+      <h1 class="section-title anim-fade-up" style="font-size:clamp(48px,8vw,80px)">OUR <span class="highlight">PRODUCTS</span></h1>
+      <span class="draw-line" style="margin:20px auto 0"></span>
+      <p class="section-sub anim-fade-up delay-3" style="margin:16px auto 0">Built for performance. Designed for impact.</p>
+    </div>
+  </section>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar-wrapper">
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All Products</button>
+      <button class="filter-btn" data-filter="indoor">Indoor</button>
+      <button class="filter-btn" data-filter="outdoor">Outdoor</button>
+      <button class="filter-btn" data-filter="transparent">Transparent</button>
+      <button class="filter-btn" data-filter="flexible">Flexible</button>
+      <button class="filter-btn" data-filter="creative">Creative</button>
+      <button class="filter-btn" data-filter="sports">Sports</button>
+    </div>
+  </div>
+
+  <!-- PRODUCTS GRID -->
+  <section class="products-main">
+    <div class="products-main-grid">
+
+      <!-- Indoor LED -->
+      <div class="product-card reveal" data-category="indoor">
+        <div class="product-card-img">
+          <img src="assets/images/product_indoor.jpg" alt="Indoor LED Display">
+          <div class="product-img-specs">
+            <span>📐 Pixel Pitch: P1.25 – P4</span>
+            <span>💡 Brightness: 600–1200 nits</span>
+            <span>🔄 Refresh: 3840Hz</span>
+          </div>
+        </div>
+        <div class="product-card-content">
+          <div class="tag-pill">Indoor</div>
+          <div class="product-series">PixelPro X Series</div>
+          <div class="product-desc">Premium fine-pitch indoor LED displays engineered for command centers, boardrooms, retail, and broadcast studios.</div>
+          <div class="spec-pills">
+            <span class="spec-pill">P1.25</span>
+            <span class="spec-pill">800 nits</span>
+            <span class="spec-pill">3840Hz</span>
+          </div>
+        </div>
+        <div class="product-card-footer">
+          <button class="btn-view-details" onclick="toggleDetail('detail-indoor')">View Details</button>
+          <a href="contact.html" class="btn-get-quote">Get Quote →</a>
+        </div>
+      </div>
+
+      <!-- Outdoor LED -->
+      <div class="product-card reveal delay-1" data-category="outdoor">
+        <div class="product-card-img">
+          <img src="assets/images/product_outdoor.jpg" alt="Outdoor LED Displays">
+          <div class="product-img-specs">
+            <span>📐 Pixel Pitch: P4 – P10</span>
+            <span>💡 Brightness: 6000+ nits</span>
+            <span>🌡️ IP65/68 Rated</span>
+          </div>
+        </div>
+        <div class="product-card-content">
+          <div class="tag-pill">Outdoor</div>
+          <div class="product-series">StormGuard O Series</div>
+          <div class="product-desc">Ultra-bright, weather-resistant outdoor LED billboards engineered for the harsh GCC climate. IP65 rated with active thermal management.</div>
+          <div class="spec-pills">
+            <span class="spec-pill">P6</span>
+            <span class="spec-pill">6500 nits</span>
+            <span class="spec-pill">IP65</span>
+          </div>
+        </div>
+        <div class="product-card-footer">
+          <button class="btn-view-details" onclick="toggleDetail('detail-outdoor')">View Details</button>
+          <a href="contact.html" class="btn-get-quote">Get Quote →</a>
+        </div>
+      </div>
+
+      <!-- Transparent LED -->
+      <div class="product-card reveal delay-2" data-category="transparent">
+        <div class="product-card-img">
+          <img src="assets/images/product_transparent.jpg" alt="Transparent LED">
+          <div class="product-img-specs">
+            <span>👁️ Transparency: 70–85%</span>
+            <span>📐 Pixel Pitch: P3.9 – P10</span>
+            <span>💡 Brightness: 2000 nits</span>
+          </div>
+        </div>
+        <div class="product-card-content">
+          <div class="tag-pill">Transparent</div>
+          <div class="product-series">GlassView T Series</div>
+          <div class="product-desc">See-through LED glass panels for storefront windows, facades, and architectural installations with 70–85% transparency.</div>
+          <div class="spec-pills">
+            <span class="spec-pill">P3.9</span>
+            <span class="spec-pill">75% Trans.</span>
+            <span class="spec-pill">2000 nits</span>
+          </div>
+        </div>
+        <div class="product-card-footer">
+          <button class="btn-view-details" onclick="toggleDetail('detail-transparent')">View Details</button>
+          <a href="contact.html" class="btn-get-quote">Get Quote →</a>
+        </div>
+      </div>
+
+      <!-- Flexible LED -->
+      <div class="product-card reveal delay-3" data-category="flexible">
+        <div class="product-card-img">
+          <img src="assets/images/product_flexible.jpg" alt="Flexible LED">
+          <div class="product-img-specs">
+            <span>🔄 Bend Radius: 0.5m min</span>
+            <span>📐 Pixel Pitch: P4 – P8</span>
+            <span>💡 Brightness: 1500 nits</span>
+          </div>
+        </div>
+        <div class="product-card-content">
+          <div class="tag-pill">Flexible</div>
+          <div class="product-series">CurveForm F Series</div>
+          <div class="product-desc">Soft, bendable LED modules for creative curved installations — wrap columns, arches, and custom architectural surfaces.</div>
+          <div class="spec-pills">
+            <span class="spec-pill">P5</span>
+            <span class="spec-pill">360° Bend</span>
+            <span class="spec-pill">Lightweight</span>
+          </div>
+        </div>
+        <div class="product-card-footer">
+          <button class="btn-view-details" onclick="toggleDetail('detail-flexible')">View Details</button>
+          <a href="contact.html" class="btn-get-quote">Get Quote →</a>
+        </div>
+      </div>
+
+      <!-- Sports LED -->
+      <div class="product-card reveal delay-4" data-category="sports">
+        <div class="product-card-img">
+          <img src="assets/images/product_sports.jpg" alt="Sports LED">
+          <div class="product-img-specs">
+            <span>⚡ Refresh: 7680Hz</span>
+            <span>📐 Pixel Pitch: P6 – P12</span>
+            <span>🎯 Anti-glare coated</span>
+          </div>
+        </div>
+        <div class="product-card-content">
+          <div class="tag-pill">Sports</div>
+          <div class="product-series">ArenaMax S Series</div>
+          <div class="product-desc">Stadium-grade perimeter LED boards and scoreboards with ultra-high refresh rates for broadcast-quality slow-motion capture.</div>
+          <div class="spec-pills">
+            <span class="spec-pill">P8</span>
+            <span class="spec-pill">7680Hz</span>
+            <span class="spec-pill">Broadcast</span>
+          </div>
+        </div>
+        <div class="product-card-footer">
+          <button class="btn-view-details" onclick="toggleDetail('detail-sports')">View Details</button>
+          <a href="contact.html" class="btn-get-quote">Get Quote →</a>
+        </div>
+      </div>
+
+      <!-- Creative LED -->
+      <div class="product-card reveal delay-5" data-category="creative">
+        <div class="product-card-img">
+          <img src="assets/images/product_indoor.jpg" alt="Creative LED">
+          <div class="product-img-specs">
+            <span>🎨 Custom Shapes</span>
+            <span>📐 Pixel Pitch: P2.5 – P8</span>
+            <span>✨ 3D Anamorphic Ready</span>
+          </div>
+        </div>
+        <div class="product-card-content">
+          <div class="tag-pill">Creative</div>
+          <div class="product-series">InfiniteForm C Series</div>
+          <div class="product-desc">Custom-shaped LED modules for 3D anamorphic displays, immersive installations, and one-of-a-kind architectural statements.</div>
+          <div class="spec-pills">
+            <span class="spec-pill">Custom Shape</span>
+            <span class="spec-pill">3D Ready</span>
+            <span class="spec-pill">Anamorphic</span>
+          </div>
+        </div>
+        <div class="product-card-footer">
+          <button class="btn-view-details" onclick="toggleDetail('detail-creative')">View Details</button>
+          <a href="contact.html" class="btn-get-quote">Get Quote →</a>
+        </div>
+      </div>
+
+      <!-- Expandable Detail Panel -->
+      <div class="product-detail-panel reveal" id="detail-indoor">
+        <h3 style="font-family:var(--font-display);font-size:28px;margin-bottom:24px">PixelPro X Series — <span style="color:var(--accent)">Full Specifications</span></h3>
+        <div class="detail-grid">
+          <div>
+            <table class="detail-specs-table">
+              <tr><th>Pixel Pitch</th><td>P1.25 / P1.56 / P2.0 / P2.5 / P3 / P4</td></tr>
+              <tr><th>Brightness</th><td>600 – 1200 nits</td></tr>
+              <tr><th>Refresh Rate</th><td>Up to 3840 Hz</td></tr>
+              <tr><th>Viewing Angle</th><td>160° H × 160° V</td></tr>
+              <tr><th>Module Size</th><td>320×160mm (standard)</td></tr>
+              <tr><th>IP Rating</th><td>IP40 (front), IP20 (rear)</td></tr>
+              <tr><th>Power Consumption</th><td>Max: 280W/m² | Avg: 90W/m²</td></tr>
+              <tr><th>Lifespan</th><td>100,000+ hours</td></tr>
+              <tr><th>Operating Temp.</th><td>-20°C to +60°C</td></tr>
+              <tr><th>Warranty</th><td>3 Years Comprehensive</td></tr>
+            </table>
+          </div>
+          <div>
+            <h4 style="font-size:14px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:16px">Applications</h4>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px">
+              <span class="tag-pill">Boardrooms</span>
+              <span class="tag-pill">Retail</span>
+              <span class="tag-pill">Control Rooms</span>
+              <span class="tag-pill">Broadcast Studios</span>
+              <span class="tag-pill">Hotel Lobbies</span>
+              <span class="tag-pill">Airports</span>
+            </div>
+            <a href="contact.html" class="btn btn-primary" style="margin-right:12px">Request Datasheet</a>
+            <a href="contact.html" class="btn btn-outline-blue">Get Custom Quote</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COMPARISON BANNER -->
+  <div class="compare-banner">
+    <h3>Compare Products Side by Side →</h3>
+    <p>Not sure which product fits your project? Let our experts help you choose.</p>
+    <a href="contact.html" class="btn btn-ghost" style="border-color:rgba(255,255,255,0.5)">Talk to an Expert</a>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta-banner">
+    <h2 class="section-title reveal">Find Your <span class="highlight">Perfect Display</span></h2>
+    <p class="reveal">Our engineering team will analyze your space and recommend the ideal solution.</p>
+    <div class="cta-buttons reveal">
+      <a href="contact.html" class="btn btn-primary">Request a Consultation →</a>
+      <a href="projects.html" class="btn btn-ghost">View Installations</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:16px"><div class="nav-logo-icon">⬛</div>PIXON<span>.</span></div>
+        <p class="footer-tagline">Premium LED display solutions engineered for the Middle East.</p>
+        <div class="social-icons">
+          <a href="#" class="social-icon">in</a><a href="#" class="social-icon">📸</a>
+          <a href="#" class="social-icon">▶</a><a href="#" class="social-icon">f</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+          <li><a href="solutions.html">Solutions</a></li><li><a href="projects.html">Projects</a></li>
+          <li><a href="news.html">News</a></li><li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="products.html">Indoor LED</a></li><li><a href="products.html">Outdoor LED</a></li>
+          <li><a href="products.html">Transparent LED</a></li><li><a href="products.html">Flexible LED</a></li>
+          <li><a href="products.html">Sports LED</a></li><li><a href="products.html">Creative LED</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <div class="footer-contact-item"><span class="footer-contact-icon">📍</span><span class="footer-contact-text">Office 1204, Business Bay Tower,<br>Dubai, UAE</span></div>
+        <div class="footer-contact-item"><span class="footer-contact-icon">📞</span><span class="footer-contact-text">+971 4 123 4567</span></div>
+        <div class="footer-contact-item"><span class="footer-contact-icon">✉️</span><span class="footer-contact-text">info@pixontech.ae</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>Pixon Technologies</span>. All rights reserved. Built in 🇦🇪 UAE.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    function toggleDetail(id) {
+      const panel = document.getElementById(id);
+      const allPanels = document.querySelectorAll('.product-detail-panel');
+      allPanels.forEach(p => { if (p.id !== id) p.classList.remove('open'); });
+      panel.classList.toggle('open');
+      if (panel.classList.contains('open')) {
+        setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+      }
+    }
+  </script>
+</body>
+</html>
